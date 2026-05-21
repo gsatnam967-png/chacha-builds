@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1"/>
+<title>Chachabuilds</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@600;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet"/>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+:root{
+  --red:#e8272a;
+  --yellow:#f5c800;
+  --black:#0a0a0a;
+  --bg:#111111;
+  --bg2:#181818;
+  --bg3:#202020;
+  --border:#2c2c2c;
+  --border2:#383838;
+  --text:#f0f0f0;
+  --dim:#888;
+  --muted:#444;
+  --display:'Bebas Neue',sans-serif;
+  --head:'Barlow Condensed',sans-serif;
+  --mono:'Share Tech Mono',monospace;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-tap-highlight-color:transparent}
+body{background:var(--black);color:var(--text);font-family:var(--head);overflow-x:hidden;min-height:100vh}
+
+/* ── HEADER ── */
+header{
+  position:sticky;top:0;z-index:100;
+  background:rgba(10,10,10,0.96);
+  backdrop-filter:blur(16px);
+  border-bottom:2px solid var(--yellow);
+  height:52px;
+  padding:0 14px;
+  display:flex;align-items:center;gap:10px;
+}
+.logo-wrap{display:flex;align-items:center;gap:9px;flex:1}
+.logo-badge{
+  width:34px;height:34px;border-radius:4px;
+  background:var(--red);
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;
+}
+.logo-badge svg{width:22px;height:22px}
+.logo-text{display:flex;flex-direction:column;line-height:1}
+.logo-name{font-family:var(--display);font-size:1.35rem;letter-spacing:.04em;color:var(--text)}
+.logo-name span{color:var(--yellow)}
+.logo-tag{font-family:var(--mono);font-size:.48rem;letter-spacing:.25em;color:var(--muted);text-transform:uppercase;margin-top:1px}
+.live-dot-wrap{display:flex;align-items:center;gap:5px;font-family:var(--mono);font-size:.6rem;color:var(--muted);margin-left:auto;flex-shrink:0}
+.ldot{width:5px;height:5px;border-radius:50%;background:#22dd66;box-shadow:0 0 8px #22dd66;animation:blink 1.8s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+
+/* ── HERO STRIP ── */
+.hero{
+  background:var(--red);
+  padding:14px 14px 12px;
+  position:relative;overflow:hidden;
+}
+.hero::after{
+  content:'';position:absolute;right:-30px;top:-30px;
+  width:160px;height:160px;
+  border-radius:50%;
+  background:rgba(0,0,0,0.15);
+  pointer-events:none;
+}
+.hero-top{display:flex;align-items:center;gap:10px;position:relative;z-index:1}
+.hero-h1{font-family:var(--display);font-size:1.9rem;letter-spacing:.05em;color:#fff;line-height:1;text-shadow:0 2px 12px rgba(0,0,0,0.3)}
+.hero-h1 span{color:var(--yellow)}
+.hero-sub{font-family:var(--mono);font-size:.58rem;letter-spacing:.18em;color:rgba(255,255,255,.7);margin-top:4px;text-transform:uppercase}
+.hero-car{flex:1;display:flex;justify-content:flex-end}
+.hero-car svg{width:140px;height:auto;filter:drop-shadow(0 4px 20px rgba(0,0,0,0.5))}
+
+/* hero mini stats */
+.hero-stats{display:flex;gap:0;margin-top:12px;border-top:1px solid rgba(255,255,255,.2);padding-top:10px;position:relative;z-index:1}
+.hstat{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;border-right:1px solid rgba(255,255,255,.2)}
+.hstat:last-child{border-right:none}
+.hstat-v{font-family:var(--display);font-size:1.3rem;color:#fff;letter-spacing:.04em;line-height:1}
+.hstat-l{font-family:var(--mono);font-size:.5rem;letter-spacing:.18em;color:rgba(255,255,255,.6);text-transform:uppercase}
+
+/* ── TICKER ── */
+.ticker{
+  background:var(--yellow);
+  overflow:hidden;height:28px;
+  display:flex;align-items:center;
+}
+.ticker-label{
+  background:var(--black);color:var(--yellow);
+  font-family:var(--display);font-size:.85rem;letter-spacing:.1em;
+  padding:0 10px;height:100%;display:flex;align-items:center;flex-shrink:0;
+}
+.ticker-scroll{flex:1;overflow:hidden;position:relative}
+.ticker-track{display:flex;animation:scroll 22s linear infinite;white-space:nowrap}
+@keyframes scroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.ticker-item{display:inline-flex;align-items:center;gap:8px;padding:0 18px;border-right:1px solid rgba(0,0,0,.15)}
+.ti-name{font-family:var(--display);font-size:.8rem;letter-spacing:.06em;color:var(--black)}
+.ti-val{font-family:var(--mono);font-size:.62rem;color:rgba(0,0,0,.7)}
+.ti-tag{font-family:var(--mono);font-size:.5rem;padding:1px 5px;border-radius:2px;letter-spacing:.05em;font-weight:700}
+.tag-s{background:rgba(0,0,0,.15);color:var(--black)}
+.tag-m{background:var(--red);color:#fff}
+
+/* ── BODY ── */
+.body{padding:12px;display:flex;flex-direction:column;gap:12px;max-width:600px;margin:0 auto}
+
+/* ── CARD ── */
+.card{background:var(--bg);border:1px solid var(--border);border-radius:6px;overflow:hidden}
+.card-hd{
+  background:var(--bg2);border-bottom:1px solid var(--border);
+  padding:10px 14px;display:flex;align-items:center;gap:10px;
+}
+.card-num{
+  font-family:var(--mono);font-size:.55rem;color:var(--yellow);
+  border:1px solid rgba(245,200,0,.35);border-radius:2px;padding:2px 6px;
+}
+.card-title{font-family:var(--display);font-size:1rem;letter-spacing:.06em;color:var(--text);flex:1}
+.card-bd{padding:14px}
+
+/* ── FORM ── */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.g2 .full{grid-column:1/-1}
+.field{display:flex;flex-direction:column;gap:5px}
+label{font-family:var(--mono);font-size:.58rem;letter-spacing:.15em;text-transform:uppercase;color:var(--dim);display:flex;justify-content:space-between}
+label .u{color:var(--muted)}
+input[type=number],select{
+  background:var(--bg3);border:1px solid var(--border2);
+  color:var(--text);font-family:var(--mono);font-size:.9rem;
+  padding:9px 12px;border-radius:4px;width:100%;
+  outline:none;appearance:none;-webkit-appearance:none;
+  transition:border-color .2s,box-shadow .2s;
+}
+input[type=number]:focus,select:focus{border-color:var(--yellow);box-shadow:0 0 0 2px rgba(245,200,0,.15)}
+select{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23888'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 12px center;padding-right:30px;cursor:pointer;
+}
+select option{background:#202020}
+
+/* Slider */
+.sl-row{display:flex;align-items:center;gap:10px}
+input[type=range]{
+  flex:1;-webkit-appearance:none;appearance:none;
+  height:3px;background:var(--border2);border-radius:2px;outline:none;cursor:pointer;
+}
+input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none;width:16px;height:16px;border-radius:50%;
+  background:var(--yellow);border:2px solid var(--black);
+  box-shadow:0 0 0 1px var(--yellow),0 0 10px rgba(245,200,0,.4);
+}
+.sl-val{font-family:var(--mono);font-size:.78rem;color:var(--text);min-width:38px;text-align:right}
+
+/* Section label */
+.sec{grid-column:1/-1;display:flex;align-items:center;gap:8px;margin:4px 0 0}
+.sec span{font-family:var(--mono);font-size:.55rem;letter-spacing:.25em;text-transform:uppercase;color:var(--red);white-space:nowrap}
+.sec::after{content:'';flex:1;height:1px;background:var(--border)}
+
+/* CTA */
+.cta{
+  grid-column:1/-1;background:var(--yellow);color:var(--black);
+  border:none;border-radius:4px;font-family:var(--display);font-size:1.5rem;
+  letter-spacing:.1em;padding:14px;cursor:pointer;width:100%;
+  position:relative;overflow:hidden;
+  transition:background .15s,transform .1s;
+  box-shadow:0 4px 24px rgba(245,200,0,.25);
+}
+.cta::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.12) 0%,transparent 55%)}
+.cta:active{transform:scale(.98);background:#d4ac00}
+.cta-sub{display:block;font-family:var(--mono);font-size:.52rem;letter-spacing:.14em;opacity:.6;margin-top:2px}
+
+/* ── RESULT TABS ── */
+.rtabs{display:flex;background:var(--bg2);border-bottom:1px solid var(--border)}
+.rtab{
+  flex:1;padding:11px 6px;font-family:var(--mono);font-size:.56rem;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--muted);
+  background:none;border:none;cursor:pointer;
+  border-bottom:2px solid transparent;margin-bottom:-1px;transition:color .2s,border-color .2s;
+}
+.rtab.active{color:var(--yellow);border-bottom-color:var(--yellow)}
+
+.rpane{display:none}.rpane.active{display:block}
+
+/* Placeholder */
+.ph{padding:36px 16px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+.ph-t{font-family:var(--mono);font-size:.58rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);line-height:1.7}
+
+/* ── GAUGE ── */
+.gauge-zone{
+  background:radial-gradient(ellipse 80% 60% at 50% 90%,rgba(232,39,42,.08) 0%,transparent 70%);
+  padding:20px 16px 16px;display:flex;flex-direction:column;align-items:center;
+}
+.gauge-svg-wrap{width:200px;height:112px}
+.gauge-svg-wrap svg{width:100%;height:100%;overflow:visible}
+.gauge-read{text-align:center;margin-top:10px}
+.gauge-big{font-family:var(--display);font-size:3.2rem;line-height:1;color:var(--text);letter-spacing:-.01em}
+.gauge-big .gu{font-size:1.1rem;color:var(--dim);margin-left:3px}
+.gauge-lbl{font-family:var(--mono);font-size:.55rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-top:4px}
+
+/* ── STAT GRID ── */
+.sgrid{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--border)}
+.sc{
+  padding:13px 14px;border-right:1px solid var(--border);border-bottom:1px solid var(--border);
+  position:relative;overflow:hidden;
+}
+.sc:nth-child(even){border-right:none}
+.sc:nth-last-child(-n+2){border-bottom:none}
+.sc::after{content:'';position:absolute;bottom:0;left:0;width:0;height:2px;background:var(--yellow);transition:width .35s ease}
+.sc:hover::after,.sc:active::after{width:100%}
+.sn{font-family:var(--mono);font-size:.52rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:5px}
+.sv{font-family:var(--display);font-size:1.8rem;line-height:1;color:var(--text)}
+.sv .u{font-family:var(--head);font-size:.75rem;font-weight:400;color:var(--dim);margin-left:2px}
+.sd{font-family:var(--mono);font-size:.55rem;margin-top:3px}
+.up{color:#22dd66}.dn{color:var(--red)}.nu{color:var(--muted)}
+
+/* ── PERF BARS ── */
+.bars{padding:14px;border-top:1px solid var(--border);display:flex;flex-direction:column;gap:11px}
+.bars-hd{font-family:var(--mono);font-size:.55rem;letter-spacing:.25em;text-transform:uppercase;color:var(--yellow);margin-bottom:2px}
+.br{display:flex;flex-direction:column;gap:4px}
+.br-top{display:flex;justify-content:space-between}
+.br-n{font-family:var(--head);font-size:.8rem;font-weight:600;color:var(--dim)}
+.br-v{font-family:var(--mono);font-size:.7rem;color:var(--text)}
+.btrack{height:5px;background:var(--border2);border-radius:3px;overflow:hidden}
+.bfill{height:100%;border-radius:3px;width:0%;transition:width .85s cubic-bezier(.16,1,.3,1)}
+
+/* ── VERDICT ── */
+.verdict{
+  border-top:1px solid var(--border);
+  background:var(--bg2);padding:12px 14px;
+  display:flex;align-items:center;gap:12px;
+}
+.vg{
+  font-family:var(--display);font-size:2.6rem;line-height:1;
+  width:50px;height:50px;display:flex;align-items:center;justify-content:center;
+  border:2px solid var(--border2);border-radius:4px;flex-shrink:0;
+}
+.vi{flex:1}
+.vt{font-family:var(--display);font-size:1rem;letter-spacing:.06em;color:var(--text)}
+.vd{font-family:var(--head);font-size:.78rem;font-weight:400;color:var(--dim);margin-top:2px;line-height:1.4}
+
+/* ── TRACK TABLE ── */
+.ttable{width:100%;border-collapse:collapse}
+.ttable th{font-family:var(--mono);font-size:.52rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);text-align:left;padding:9px 12px;border-bottom:1px solid var(--border);background:var(--bg2)}
+.ttable td{padding:10px 12px;border-bottom:1px solid var(--border);font-family:var(--mono);font-size:.78rem;color:var(--dim)}
+.ttable tr:last-child td{border-bottom:none}
+.ttable td.yv{color:var(--text);font-weight:700}
+
+/* ── DYNO ── */
+.dyno-wrap{padding:14px}
+.dyno-chart{position:relative;height:180px}
+.dyno-legend{display:flex;gap:14px;margin-top:10px;flex-wrap:wrap}
+.dleg{display:flex;align-items:center;gap:5px;font-family:var(--mono);font-size:.55rem;color:var(--dim)}
+.dleg-line{width:18px;height:2px;border-radius:1px}
+
+/* ── COMPARE ── */
+.ctable{width:100%;border-collapse:collapse}
+.ctable th{font-family:var(--mono);font-size:.52rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);text-align:left;padding:9px 12px;border-bottom:1px solid var(--border);background:var(--bg2)}
+.ctable td{padding:10px 12px;border-bottom:1px solid var(--border);font-family:var(--mono);font-size:.78rem;color:var(--dim)}
+.ctable tr:last-child td{border-bottom:none}
+.ctable .you td{background:rgba(245,200,0,.05)}
+.ctable .you td:first-child{color:var(--yellow);font-weight:700}
+.ctable td.hl{color:var(--text)}
+
+/* ── FORMULA ── */
+.formula{padding:12px 14px;font-family:var(--head);font-size:.78rem;font-weight:400;color:var(--dim);line-height:1.6}
+.fchips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;padding-top:10px;border-top:1px solid var(--border)}
+.fchip{font-family:var(--mono);font-size:.52rem;color:var(--muted);background:var(--bg2);border:1px solid var(--border);border-radius:3px;padding:3px 8px}
+
+/* ── FOOTER ── */
+footer{border-top:2px solid var(--yellow);padding:14px;text-align:center;margin-top:4px}
+.foot-logo{font-family:var(--display);font-size:1.1rem;letter-spacing:.06em;color:var(--dim)}
+.foot-logo span{color:var(--yellow)}
+.foot-note{font-family:var(--mono);font-size:.5rem;letter-spacing:.08em;color:var(--muted);margin-top:5px;line-height:1.6}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.appear{animation:fadeUp .4s ease forwards}
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:var(--black)}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:2px}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="logo-wrap">
+    <div class="logo-badge">
+      <svg viewBox="0 0 22 22" fill="none">
+        <path d="M3 17 L7 8 L11 14 L15 5 L19 17" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="11" cy="3.5" r="2" fill="#f5c800"/>
+      </svg>
+    </div>
+    <div class="logo-text">
+      <div class="logo-name">Chacha<span>builds</span></div>
+      <div class="logo-tag">Performance Eng.</div>
+    </div>
+  </div>
+  <div class="live-dot-wrap">
+    <div class="ldot"></div>LIVE
+  </div>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-top">
+    <div>
+      <div class="hero-h1">PERF<br/><span>CALC</span></div>
+      <div class="hero-sub">Mustang Performance Calculator</div>
+    </div>
+    <div class="hero-car">
+      <!-- Mustang side silhouette SVG -->
+      <svg viewBox="0 0 280 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="148" cy="103" rx="112" ry="6" fill="rgba(0,0,0,0.3)"/>
+        <!-- Body lower -->
+        <path d="M28 84 C28 84 38 74 65 70 L90 68 L140 65 L190 63 L232 66 L258 76 L265 88 L28 90 Z" fill="rgba(20,20,20,0.9)"/>
+        <!-- Cabin -->
+        <path d="M90 68 C96 58 108 44 128 38 L162 36 L192 38 L210 46 L222 58 L225 66 L200 66 Z" fill="rgba(30,30,30,0.9)"/>
+        <!-- Windshield -->
+        <path d="M130 39 C142 33 160 31 178 33 L200 38 L212 50 L215 63 L175 65 L128 65 Z" fill="rgba(100,180,255,0.1)" stroke="rgba(100,180,255,0.25)" stroke-width="0.8"/>
+        <!-- Rear glass -->
+        <path d="M214 47 L225 58 L226 65 L212 64 Z" fill="rgba(100,180,255,0.07)" stroke="rgba(100,180,255,0.15)" stroke-width="0.6"/>
+        <!-- Side crease -->
+        <path d="M90 68 L195 63 L232 66" stroke="rgba(255,255,255,0.1)" stroke-width="1.2"/>
+        <!-- Front -->
+        <path d="M28 84 C20 82 18 72 22 64 L35 58 L55 56 L75 58" fill="rgba(15,15,15,0.9)" stroke="rgba(255,255,255,0.05)" stroke-width="0.5"/>
+        <!-- Headlight -->
+        <path d="M30 70 L44 63 L60 62 L65 70 L32 73 Z" fill="rgba(255,240,150,0.07)" stroke="rgba(255,240,150,0.5)" stroke-width="0.7"/>
+        <line x1="32" y1="71" x2="62" y2="66" stroke="rgba(255,240,150,0.7)" stroke-width="1.2" stroke-linecap="round"/>
+        <!-- Grille -->
+        <path d="M22 80 L26 72 L60 70 L68 72 L70 82 L24 83 Z" fill="rgba(0,0,0,0.6)" stroke="rgba(255,255,255,0.07)" stroke-width="0.5"/>
+        <rect x="36" y="74" width="20" height="5" rx="1" fill="rgba(232,39,42,0.9)"/>
+        <!-- Taillight tri-bar -->
+        <line x1="246" y1="69" x2="260" y2="80" stroke="rgba(232,39,42,1)" stroke-width="3" stroke-linecap="round"/>
+        <line x1="246" y1="74" x2="260" y2="84" stroke="rgba(232,39,42,0.6)" stroke-width="2" stroke-linecap="round"/>
+        <!-- Exhaust tips -->
+        <ellipse cx="232" cy="87" rx="5" ry="3" fill="#111" stroke="rgba(255,255,255,0.12)" stroke-width="0.5"/>
+        <ellipse cx="243" cy="87" rx="5" ry="3" fill="#111" stroke="rgba(255,255,255,0.12)" stroke-width="0.5"/>
+        <!-- Front wheel -->
+        <circle cx="72" cy="92" r="18" fill="#1a1a1a" stroke="rgba(255,255,255,0.1)" stroke-width="0.8"/>
+        <circle cx="72" cy="92" r="12" fill="#111" stroke="rgba(255,255,255,0.07)" stroke-width="0.5"/>
+        <g transform="translate(72,92)" stroke="rgba(200,200,200,0.25)" stroke-width="1.4" stroke-linecap="round">
+          <line x1="0" y1="-9" x2="0" y2="-4"/><line x1="0" y1="9" x2="0" y2="4"/>
+          <line x1="-9" y1="0" x2="-4" y2="0"/><line x1="9" y1="0" x2="4" y2="0"/>
+          <line x1="-6" y1="-6" x2="-3" y2="-3"/><line x1="6" y1="-6" x2="3" y2="-3"/>
+          <line x1="-6" y1="6" x2="-3" y2="3"/><line x1="6" y1="6" x2="3" y2="3"/>
+        </g>
+        <circle cx="72" cy="92" r="3.5" fill="rgba(245,200,0,0.9)"/>
+        <!-- Rear wheel -->
+        <circle cx="208" cy="92" r="18" fill="#1a1a1a" stroke="rgba(255,255,255,0.1)" stroke-width="0.8"/>
+        <circle cx="208" cy="92" r="12" fill="#111" stroke="rgba(255,255,255,0.07)" stroke-width="0.5"/>
+        <g transform="translate(208,92)" stroke="rgba(200,200,200,0.25)" stroke-width="1.4" stroke-linecap="round">
+          <line x1="0" y1="-9" x2="0" y2="-4"/><line x1="0" y1="9" x2="0" y2="4"/>
+          <line x1="-9" y1="0" x2="-4" y2="0"/><line x1="9" y1="0" x2="4" y2="0"/>
+          <line x1="-6" y1="-6" x2="-3" y2="-3"/><line x1="6" y1="-6" x2="3" y2="-3"/>
+          <line x1="-6" y1="6" x2="-3" y2="3"/><line x1="6" y1="6" x2="3" y2="3"/>
+        </g>
+        <circle cx="208" cy="92" r="3.5" fill="rgba(245,200,0,0.9)"/>
+        <!-- Smoke -->
+        <circle cx="208" cy="103" r="6" fill="rgba(200,200,200,0.05)">
+          <animate attributeName="r" values="5;12;5" dur="2s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values="0.06;0.02;0.06" dur="2s" repeatCount="indefinite"/>
+        </circle>
+      </svg>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="hstat"><div class="hstat-v">5</div><div class="hstat-l">Trims</div></div>
+    <div class="hstat"><div class="hstat-v">DA</div><div class="hstat-l">Corrected</div></div>
+    <div class="hstat"><div class="hstat-v">12+</div><div class="hstat-l">Metrics</div></div>
+    <div class="hstat"><div class="hstat-v">FI</div><div class="hstat-l">Boost Calc</div></div>
+  </div>
+</div>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-label">REF</div>
+  <div class="ticker-scroll">
+    <div class="ticker-track">
+      <div class="ticker-item"><span class="ti-name">GT500</span><span class="ti-val">760 BHP</span><span class="ti-tag tag-s">STOCK</span></div>
+      <div class="ticker-item"><span class="ti-name">Dark Horse</span><span class="ti-val">500 BHP</span><span class="ti-tag tag-s">STOCK</span></div>
+      <div class="ticker-item"><span class="ti-name">GT 5.0</span><span class="ti-val">486 BHP</span><span class="ti-tag tag-s">STOCK</span></div>
+      <div class="ticker-item"><span class="ti-name">Mach 1</span><span class="ti-val">480 BHP</span><span class="ti-tag tag-s">STOCK</span></div>
+      <div class="ticker-item"><span class="ti-name">EcoBoost</span><span class="ti-val">330 BHP</span><span class="ti-tag tag-s">STOCK</span></div>
+      <div class="ticker-item"><span class="ti-name">GT SC Tune</span><span class="ti-val">900+ BHP</span><span class="ti-tag tag-m">MOD</span></div>
+      <div class="ticker-item"><span class="ti-name">GT500</span><span class="ti-val">760 BHP</span><span class="ti-tag tag-s">STOCK</span></div>
+      <div class="ticker-item"><span class="ti-name">Dark Horse</span><span class="ti-val">500 BHP</span><span class="ti-tag tag-s">STOCK</span></div>
+      <div class="ticker-item"><span class="ti-name">GT 5.0</span><span class="ti-val">486 BHP</span><span class="ti-tag tag-s">STOCK</span></div>
+      <div class="ticker-item"><span class="ti-name">Mach 1</span><span class="ti-val">480 BHP</span><span class="ti-tag tag-s">STOCK</span></div>
+      <div class="ticker-item"><span class="ti-name">EcoBoost</span><span class="ti-val">330 BHP</span><span class="ti-tag tag-s">STOCK</span></div>
+      <div class="ticker-item"><span class="ti-name">GT SC Tune</span><span class="ti-val">900+ BHP</span><span class="ti-tag tag-m">MOD</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- BODY -->
+<div class="body">
+
+  <!-- ENGINE -->
+  <div class="card">
+    <div class="card-hd">
+      <div class="card-num">01</div>
+      <div class="card-title">Engine Config</div>
+    </div>
+    <div class="card-bd">
+      <div class="g2">
+        <div class="field">
+          <label>Year <span class="u">MY</span></label>
+          <select id="modelYear" onchange="onIC()">
+            <option>2024</option><option>2023</option><option>2022</option>
+            <option>2021</option><option>2020</option><option>2019</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Trim <span class="u">MODEL</span></label>
+          <select id="trim" onchange="onTC()">
+            <option value="ecoboost">EcoBoost 2.3T</option>
+            <option value="gt" selected>GT 5.0 V8</option>
+            <option value="mach1">Mach 1 5.0</option>
+            <option value="darkhorse">Dark Horse</option>
+            <option value="gt500">Shelby GT500</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Crank HP <span class="u">BHP</span></label>
+          <input type="number" id="crankHp" value="486" min="100" max="1500" oninput="onIC()"/>
+        </div>
+        <div class="field">
+          <label>Crank TQ <span class="u">LB-FT</span></label>
+          <input type="number" id="crankTq" value="418" min="100" max="1200" oninput="onIC()"/>
+        </div>
+        <div class="sec"><span>Boost</span></div>
+        <div class="field">
+          <label>FI Type <span class="u">BOOST</span></label>
+          <select id="boostType" onchange="onIC()">
+            <option value="none">Naturally Aspirated</option>
+            <option value="sc">Supercharger</option>
+            <option value="turbo">Turbo Kit</option>
+            <option value="nos">Nitrous (NOS)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>PSI <span class="u" id="bUnit">BOOST</span></label>
+          <div class="sl-row">
+            <input type="range" id="boostPsi" min="0" max="25" value="0" step="0.5" oninput="sB(this.value)"/>
+            <span class="sl-val" id="bDisp">0.0</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODS -->
+  <div class="card">
+    <div class="card-hd">
+      <div class="card-num">02</div>
+      <div class="card-title">Mods & Tuning</div>
+    </div>
+    <div class="card-bd">
+      <div class="g2">
+        <div class="sec"><span>Engine</span></div>
+        <div class="field">
+          <label>Intake <span class="u">HP+</span></label>
+          <div class="sl-row">
+            <input type="range" id="intake" min="0" max="40" value="0" step="1" oninput="sS('intake','intakeD'); onIC()"/>
+            <span class="sl-val" id="intakeD">+0</span>
+          </div>
+        </div>
+        <div class="field">
+          <label>Exhaust <span class="u">HP+</span></label>
+          <div class="sl-row">
+            <input type="range" id="exhaust" min="0" max="50" value="0" step="1" oninput="sS('exhaust','exhaustD'); onIC()"/>
+            <span class="sl-val" id="exhaustD">+0</span>
+          </div>
+        </div>
+        <div class="field">
+          <label>Tune <span class="u">HP+</span></label>
+          <div class="sl-row">
+            <input type="range" id="tune" min="0" max="80" value="0" step="1" oninput="sS('tune','tuneD'); onIC()"/>
+            <span class="sl-val" id="tuneD">+0</span>
+          </div>
+        </div>
+        <div class="field">
+          <label>Heads/Cam <span class="u">HP+</span></label>
+          <div class="sl-row">
+            <input type="range" id="headsCam" min="0" max="120" value="0" step="5" oninput="sS('headsCam','hcD'); onIC()"/>
+            <span class="sl-val" id="hcD">+0</span>
+          </div>
+        </div>
+        <div class="sec"><span>Drivetrain</span></div>
+        <div class="field">
+          <label>Trans Loss <span class="u">%</span></label>
+          <select id="dtLoss" onchange="onIC()">
+            <option value="17">Manual MT-82 (~17%)</option>
+            <option value="15" selected>Manual TR-3160 (~15%)</option>
+            <option value="18">Auto 10R80 (~18%)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Tires <span class="u">GRIP</span></label>
+          <select id="tires" onchange="onIC()">
+            <option value="0.98">OEM All-Season</option>
+            <option value="1.00" selected>OEM Performance</option>
+            <option value="1.02">Sticky Street</option>
+            <option value="1.05">Drag Radial</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONDITIONS -->
+  <div class="card">
+    <div class="card-hd">
+      <div class="card-num">03</div>
+      <div class="card-title">Weight & Conditions</div>
+    </div>
+    <div class="card-bd">
+      <div class="g2">
+        <div class="field">
+          <label>Car Weight <span class="u">LBS</span></label>
+          <input type="number" id="weight" value="3705" min="2800" max="5000" oninput="onIC()"/>
+        </div>
+        <div class="field">
+          <label>Driver <span class="u">LBS</span></label>
+          <input type="number" id="driver" value="175" min="100" max="350" oninput="onIC()"/>
+        </div>
+        <div class="field">
+          <label>Altitude <span class="u">FT</span></label>
+          <input type="number" id="altitude" value="0" min="0" max="10000" oninput="onIC()"/>
+        </div>
+        <div class="field">
+          <label>Air Temp <span class="u">°F</span></label>
+          <input type="number" id="airTemp" value="70" min="-20" max="120" oninput="onIC()"/>
+        </div>
+        <div class="field">
+          <label>Humidity <span class="u">%</span></label>
+          <div class="sl-row">
+            <input type="range" id="humidity" min="0" max="100" value="50" step="5" oninput="sS('humidity','humD','','%'); onIC()"/>
+            <span class="sl-val" id="humD">50%</span>
+          </div>
+        </div>
+        <div class="field">
+          <label>Surface <span class="u">PREP</span></label>
+          <select id="surface" onchange="onIC()">
+            <option value="0.96">Street (Cold/Wet)</option>
+            <option value="1.00" selected>Street (Warm/Dry)</option>
+            <option value="1.04">Prepped Strip</option>
+            <option value="1.07">VHT Salted</option>
+          </select>
+        </div>
+        <div class="full">
+          <button class="cta" onclick="calc()">
+            RUN SIMULATION
+            <span class="cta-sub">Dyno · 0–60 · Quarter Mile · Track</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESULTS -->
+  <div class="card">
+    <div class="rtabs">
+      <button class="rtab active" onclick="tab('overview',this)">Overview</button>
+      <button class="rtab" onclick="tab('track',this)">Track</button>
+      <button class="rtab" onclick="tab('dyno',this)">Dyno</button>
+      <button class="rtab" onclick="tab('compare',this)">Compare</button>
+    </div>
+
+    <!-- Overview -->
+    <div class="rpane active" id="pane-overview">
+      <div id="ph-ov" class="ph">
+        <svg width="44" height="44" viewBox="0 0 44 44" fill="none" opacity=".12">
+          <circle cx="22" cy="22" r="20" stroke="white" stroke-width="1.5"/>
+          <path d="M10 32 L16 20 L22 28 L28 14 L34 32" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div class="ph-t">Hit RUN SIMULATION<br/>to see your results</div>
+      </div>
+      <div id="res-ov" style="display:none">
+        <!-- Gauge -->
+        <div class="gauge-zone">
+          <div class="gauge-svg-wrap">
+            <svg viewBox="0 0 200 112" overflow="visible">
+              <!-- zones -->
+              <path d="M16 106 A90 90 0 0 1 72 24" fill="none" stroke="rgba(34,200,80,.1)" stroke-width="13" stroke-linecap="round"/>
+              <path d="M72 24 A90 90 0 0 1 158 28" fill="none" stroke="rgba(245,200,0,.1)" stroke-width="13" stroke-linecap="round"/>
+              <path d="M158 28 A90 90 0 0 1 184 106" fill="none" stroke="rgba(232,39,42,.1)" stroke-width="13" stroke-linecap="round"/>
+              <!-- bg track -->
+              <path d="M16 106 A90 90 0 0 1 184 106" fill="none" stroke="#222" stroke-width="13" stroke-linecap="round"/>
+              <!-- fill -->
+              <path id="gFill" d="M16 106 A90 90 0 0 1 184 106" fill="none"
+                stroke="url(#gGrad)" stroke-width="13" stroke-linecap="round"
+                stroke-dasharray="283" stroke-dashoffset="283"
+                style="transition:stroke-dashoffset 1s cubic-bezier(.16,1,.3,1)"/>
+              <!-- needle -->
+              <line id="gNeedle" x1="100" y1="106" x2="100" y2="20"
+                stroke="white" stroke-width="2" stroke-linecap="round"
+                style="transform-origin:100px 106px;transform:rotate(-90deg);transition:transform 1s cubic-bezier(.16,1,.3,1)"/>
+              <circle cx="100" cy="106" r="5" fill="white"/>
+              <circle cx="100" cy="106" r="2.5" fill="var(--yellow)"/>
+              <text x="10" y="118" fill="#333" font-size="8" font-family="Share Tech Mono">0</text>
+              <text x="93" y="12" fill="#333" font-size="8" font-family="Share Tech Mono">500</text>
+              <text x="178" y="118" fill="#333" font-size="8" font-family="Share Tech Mono">1K</text>
+              <defs>
+                <linearGradient id="gGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#22cc66"/>
+                  <stop offset="50%" stop-color="#f5c800"/>
+                  <stop offset="100%" stop-color="#e8272a"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <div class="gauge-read">
+            <div class="gauge-big"><span id="gWhp">—</span><span class="gu">WHP</span></div>
+            <div class="gauge-lbl">Estimated Wheel Horsepower</div>
+          </div>
+        </div>
+
+        <!-- Stats -->
+        <div class="sgrid">
+          <div class="sc"><div class="sn">0–60 MPH</div><div class="sv"><span id="s060">—</span><span class="u">s</span></div><div class="sd" id="d060"></div></div>
+          <div class="sc"><div class="sn">¼ Mile</div><div class="sv"><span id="sQM">—</span><span class="u">s</span></div><div class="sd" id="dQM"></div></div>
+          <div class="sc"><div class="sn">Trap Speed</div><div class="sv"><span id="sTrap">—</span><span class="u">mph</span></div><div class="sd nu">@1320ft</div></div>
+          <div class="sc"><div class="sn">HP:Weight</div><div class="sv"><span id="sPWR">—</span><span class="u">hp/t</span></div><div class="sd nu">wheel basis</div></div>
+          <div class="sc"><div class="sn">Crank HP</div><div class="sv"><span id="sCrank">—</span><span class="u">bhp</span></div><div class="sd nu">total w/ mods</div></div>
+          <div class="sc"><div class="sn">Wheel TQ</div><div class="sv"><span id="sWTQ">—</span><span class="u">lb-ft</span></div><div class="sd nu">at wheels</div></div>
+        </div>
+
+        <!-- Bars -->
+        <div class="bars">
+          <div class="bars-hd">Performance Index</div>
+          <div class="br">
+            <div class="br-top"><span class="br-n">Straight-Line</span><span class="br-v" id="bSV">—</span></div>
+            <div class="btrack"><div class="bfill" id="bS" style="background:linear-gradient(90deg,var(--red),#ff6b1a)"></div></div>
+          </div>
+          <div class="br">
+            <div class="br-top"><span class="br-n">Launch</span><span class="br-v" id="bLV">—</span></div>
+            <div class="btrack"><div class="bfill" id="bL" style="background:linear-gradient(90deg,var(--yellow),#fff176)"></div></div>
+          </div>
+          <div class="br">
+            <div class="br-top"><span class="br-n">Power Density</span><span class="br-v" id="bPV">—</span></div>
+            <div class="btrack"><div class="bfill" id="bP" style="background:linear-gradient(90deg,#22cc66,#44ffaa)"></div></div>
+          </div>
+          <div class="br">
+            <div class="br-top"><span class="br-n">Trap Velocity</span><span class="br-v" id="bTV">—</span></div>
+            <div class="btrack"><div class="bfill" id="bT" style="background:linear-gradient(90deg,#4488ff,#88ccff)"></div></div>
+          </div>
+        </div>
+
+        <!-- Verdict -->
+        <div class="verdict">
+          <div class="vg" id="vG">—</div>
+          <div class="vi">
+            <div class="vt" id="vT">—</div>
+            <div class="vd" id="vD">—</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Track -->
+    <div class="rpane" id="pane-track">
+      <div id="ph-tr" class="ph"><div class="ph-t">Run simulation first</div></div>
+      <div id="res-tr" style="display:none">
+        <table class="ttable">
+          <thead><tr><th>Metric</th><th>Your Build</th><th>Stock</th><th>Δ</th></tr></thead>
+          <tbody>
+            <tr><td>0–60 mph</td><td class="yv" id="t060"></td><td id="t060s"></td><td id="t060d" style="font-family:var(--mono);font-size:.72rem"></td></tr>
+            <tr><td>0–100 mph</td><td class="yv" id="t0100"></td><td id="t0100s"></td><td id="t0100d" style="font-family:var(--mono);font-size:.72rem"></td></tr>
+            <tr><td>⅛ Mile</td><td class="yv" id="t8th"></td><td id="t8ths"></td><td id="t8thd" style="font-family:var(--mono);font-size:.72rem"></td></tr>
+            <tr><td>¼ Mile ET</td><td class="yv" id="tQM"></td><td id="tQMs"></td><td id="tQMd" style="font-family:var(--mono);font-size:.72rem"></td></tr>
+            <tr><td>Trap Speed</td><td class="yv" id="tTrap"></td><td id="tTraps"></td><td id="tTrapd" style="font-family:var(--mono);font-size:.72rem"></td></tr>
+            <tr><td>60–0 Brake</td><td class="yv" id="tBrake"></td><td>—</td><td>—</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Dyno -->
+    <div class="rpane" id="pane-dyno">
+      <div id="ph-dy" class="ph"><div class="ph-t">Run simulation first</div></div>
+      <div id="res-dy" style="display:none" class="dyno-wrap">
+        <div class="dyno-chart"><canvas id="dynoChart"></canvas></div>
+        <div class="dyno-legend">
+          <div class="dleg"><div class="dleg-line" style="background:var(--red)"></div> Horsepower</div>
+          <div class="dleg"><div class="dleg-line" style="background:var(--yellow)"></div> Torque</div>
+          <div class="dleg"><div class="dleg-line" style="background:#444;border-top:1px dashed #555"></div> Stock HP</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Compare -->
+    <div class="rpane" id="pane-compare">
+      <div id="ph-co" class="ph"><div class="ph-t">Run simulation first</div></div>
+      <div id="res-co" style="display:none">
+        <table class="ctable">
+          <thead><tr><th>Model</th><th>WHP</th><th>0–60</th><th>¼ Mi</th></tr></thead>
+          <tbody id="cRows"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Formula -->
+  <div class="card">
+    <div class="card-hd"><div class="card-title">How It's Calculated</div></div>
+    <div class="formula">
+      Wheel HP = Crank HP × (1 − drivetrain loss). Quarter mile via Hale formula. Trap speed via Morrison formula. Density altitude correction for altitude, temperature, and humidity. All results are estimates.
+      <div class="fchips">
+        <span class="fchip">ET = 6.269×(W/HP)^0.333</span>
+        <span class="fchip">MPH = 234×(HP/W)^0.333</span>
+        <span class="fchip">DA corrected</span>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /body -->
+
+<footer>
+  <div class="foot-logo">Chacha<span>builds</span></div>
+  <div class="foot-note">Estimates only · Not for safety decisions · Consult a professional tuner</div>
+</footer>
+
+<script>
+const TRIMS={
+  ecoboost:{hp:330,tq:350,weight:3532,s060:5.1,sQM:13.6,sTrap:103},
+  gt:      {hp:486,tq:418,weight:3705,s060:4.2,sQM:12.5,sTrap:114},
+  mach1:   {hp:480,tq:420,weight:3745,s060:4.1,sQM:12.3,sTrap:115},
+  darkhorse:{hp:500,tq:418,weight:3820,s060:4.0,sQM:12.2,sTrap:116},
+  gt500:   {hp:760,tq:625,weight:4225,s060:3.3,sQM:11.4,sTrap:128},
+};
+
+let last=null, dynoChart=null;
+
+function onTC(){
+  const t=TRIMS[g('trim').value];
+  g('crankHp').value=t.hp; g('crankTq').value=t.tq; g('weight').value=t.weight;
+  if(last)calc();
+}
+function onIC(){if(last)calc();}
+function sB(v){g('bDisp').textContent=parseFloat(v).toFixed(1);if(last)calc();}
+function sS(id,dispId,pre='',suf=''){
+  const v=g(id).value;
+  g(dispId).textContent=(pre||'+')+v+suf;
+}
+function g(id){return document.getElementById(id)}
+function s(id,v){const el=g(id);if(el)el.textContent=v}
+function show(id,vis){const el=g(id);if(el)el.style.display=vis?'block':'none'}
+function bar(id,pct){const el=g(id);if(el)el.style.width=Math.max(0,Math.min(100,pct))+'%'}
+
+function daF(altFt,tempF,humPct){
+  const altM=altFt*.3048,tempC=(tempF-32)*5/9;
+  return Math.exp(-altM/8500)*(293/(tempC+273))*(1-humPct/100*.03);
+}
+
+function calc(){
+  const trim=g('trim').value, T=TRIMS[trim];
+  const cHp=parseFloat(g('crankHp').value)||486;
+  const cTq=parseFloat(g('crankTq').value)||418;
+  const wt=parseFloat(g('weight').value)||3705;
+  const drv=parseFloat(g('driver').value)||175;
+  const alt=parseFloat(g('altitude').value)||0;
+  const temp=parseFloat(g('airTemp').value)||70;
+  const hum=parseFloat(g('humidity').value)||50;
+  const bt=g('boostType').value;
+  const bPsi=parseFloat(g('boostPsi').value)||0;
+  const dtl=parseFloat(g('dtLoss').value)/100;
+  const tire=parseFloat(g('tires').value);
+  const surf=parseFloat(g('surface').value);
+  const ing=parseFloat(g('intake').value)||0;
+  const exg=parseFloat(g('exhaust').value)||0;
+  const tng=parseFloat(g('tune').value)||0;
+  const hcg=parseFloat(g('headsCam').value)||0;
+
+  let bm=1;
+  if(bt==='sc')bm=1+bPsi*.065;
+  else if(bt==='turbo')bm=1+bPsi*.07;
+  else if(bt==='nos')bm=1+bPsi*.015;
+
+  const totCrank=(cHp*bm)+ing+exg+tng+hcg;
+  const totTq=cTq*bm+(ing+exg+tng)*.6;
+  const af=daF(alt,temp,hum);
+  const corrHp=totCrank*af;
+  const whp=Math.round(corrHp*(1-dtl));
+  const wtq=Math.round(totTq*(1-dtl));
+  const totalWt=wt+drv;
+  const ratio=totalWt/corrHp;
+  const et14=(6.269*Math.pow(ratio,.333))/surf/tire;
+  const trap=234*Math.pow(corrHp/totalWt,.333)*tire*surf;
+  const et060=et14*.365/tire/surf*.98;
+  const et0100=et060*2.1;
+  const et8th=et14*.605;
+  const braking=Math.round(100+300/(whp/totalWt*8+1));
+  const pwr=(whp/(totalWt/2000)).toFixed(1);
+
+  const sR=(T.weight+175)/T.hp;
+  const sET=6.269*Math.pow(sR,.333);
+  const sTr=234*Math.pow(T.hp/(T.weight+175),.333);
+  const s060=sET*.365*.98;
+  const s8th=sET*.605;
+  const s0100=s060*2.1;
+
+  last={
+    whp,wtq,totCrank:Math.round(totCrank),corrHp:Math.round(corrHp),
+    et060:et060.toFixed(2),et0100:et0100.toFixed(2),
+    et8th:et8th.toFixed(2),et14:et14.toFixed(2),
+    trap:trap.toFixed(1),pwr,braking,
+    stock:{hp:T.hp,tq:T.tq,et060:s060.toFixed(2),et8th:s8th.toFixed(2),
+           et14:sET.toFixed(2),trap:sTr.toFixed(1),et0100:s0100.toFixed(2)}
+  };
+  render(last);
+}
+
+function render(r){
+  show('ph-ov',false);show('res-ov',true);
+
+  // Gauge
+  const pct=Math.min(r.whp/1000,1);
+  g('gFill').style.strokeDashoffset=283*(1-pct);
+  g('gNeedle').style.transform=`rotate(${-90+pct*180}deg)`;
+  s('gWhp',r.whp);
+
+  // Stats
+  s('s060',r.et060);s('sQM',r.et14);s('sTrap',r.trap);
+  s('sPWR',r.pwr);s('sCrank',r.totCrank);s('sWTQ',r.wtq);
+  setD('d060',r.et060,r.stock.et060,true);
+  setD('dQM',r.et14,r.stock.et14,true);
+
+  // Bars
+  const ss=Math.min(r.whp/700*100,100);
+  const sl=Math.min((15-parseFloat(r.et060))/10*100,100);
+  const sp=Math.min(r.pwr/700*100,100);
+  const st=Math.min(r.trap/150*100,100);
+  setTimeout(()=>{bar('bS',ss);bar('bL',sl);bar('bP',sp);bar('bT',st);},60);
+  s('bSV',Math.round(ss)+'/100');s('bLV',Math.round(sl)+'/100');
+  s('bPV',Math.round(sp)+'/100');s('bTV',Math.round(st)+'/100');
+
+  const score=(ss+sl+sp+st)/4;
+  let gr,gt,gd;
+  if(score>=86){gr='S';gt='Track Monster';gd='Serious numbers. Strip or bust.'}
+  else if(score>=72){gr='A';gt='Street Killer';gd='Embarrasses nearly anything at the lights.'}
+  else if(score>=58){gr='B';gt='Solid Build';gd='Real gains over stock. More potential available.'}
+  else if(score>=44){gr='C';gt='Daily Driver';gd='Add a tune + intake to wake it up.'}
+  else{gr='D';gt='Needs Work';gd='Start with a tune and build from there.'}
+  s('vG',gr);s('vT',gt);s('vD',gd);
+
+  // Track
+  show('ph-tr',false);show('res-tr',true);
+  s('t060',r.et060+'s');s('t060s',r.stock.et060+'s');setTD('t060d',r.et060,r.stock.et060,true);
+  s('t0100',r.et0100+'s');s('t0100s',r.stock.et0100+'s');setTD('t0100d',r.et0100,r.stock.et0100,true);
+  s('t8th',r.et8th+'s');s('t8ths',r.stock.et8th+'s');setTD('t8thd',r.et8th,r.stock.et8th,true);
+  s('tQM',r.et14+'s');s('tQMs',r.stock.et14+'s');setTD('tQMd',r.et14,r.stock.et14,true);
+  s('tTrap',r.trap+' mph');s('tTraps',r.stock.trap+' mph');setTD('tTrapd',r.trap,r.stock.trap,false);
+  s('tBrake',r.braking+' ft');
+
+  // Dyno
+  show('ph-dy',false);show('res-dy',true);
+  buildDyno(r);
+
+  // Compare
+  show('ph-co',false);show('res-co',true);
+  buildCompare(r);
+}
+
+function setD(id,val,ref,low){
+  const el=g(id); if(!el)return;
+  const diff=parseFloat(val)-parseFloat(ref);
+  const better=low?diff<0:diff>0;
+  const sign=diff>0?'+':'';
+  el.textContent=sign+diff.toFixed(2)+'s vs stk';
+  el.className='sd '+(Math.abs(diff)<.01?'nu':better?'up':'dn');
+}
+function setTD(id,val,ref,low){
+  const el=g(id);if(!el)return;
+  const diff=parseFloat(val)-parseFloat(ref);
+  const better=low?diff<0:diff>0;
+  const sign=diff>0?'+':'';
+  el.textContent=sign+diff.toFixed(2);
+  el.style.color=Math.abs(diff)<.01?'var(--muted)':better?'#22dd66':'var(--red)';
+}
+
+function buildDyno(r){
+  const rpms=[1,1.5,2,2.5,3,3.5,4,4.5,5,5.5,6,6.5,7,7.5];
+  function curve(maxHp,maxTq){
+    return rpms.map(rpm=>{
+      const n=(rpm-1)/6.5;
+      return{hp:Math.round(Math.max(0,maxHp*(Math.pow(n,.6)*(1-n*.15)))),
+             tq:Math.round(Math.max(0,maxTq*(.7+.3*Math.sin(n*Math.PI*.9))))};
+    });
+  }
+  const mc=curve(r.whp,r.wtq);
+  const sc=curve(Math.round(r.stock.hp*.85),Math.round(r.stock.tq*.85));
+  const ctx=g('dynoChart').getContext('2d');
+  if(dynoChart)dynoChart.destroy();
+  dynoChart=new Chart(ctx,{
+    type:'line',
+    data:{
+      labels:rpms.map(r=>r+'k'),
+      datasets:[
+        {label:'HP',data:mc.map(p=>p.hp),borderColor:'#e8272a',backgroundColor:'rgba(232,39,42,.08)',fill:true,tension:.4,borderWidth:2.2,pointRadius:0},
+        {label:'TQ',data:mc.map(p=>p.tq),borderColor:'#f5c800',backgroundColor:'rgba(245,200,0,.06)',fill:true,tension:.4,borderWidth:2,pointRadius:0},
+        {label:'Stock HP',data:sc.map(p=>p.hp),borderColor:'rgba(255,255,255,.18)',borderDash:[5,4],fill:false,tension:.4,borderWidth:1.5,pointRadius:0},
+      ]
+    },
+    options:{
+      responsive:true,maintainAspectRatio:false,
+      interaction:{mode:'index',intersect:false},
+      plugins:{
+        legend:{display:false},
+        tooltip:{backgroundColor:'#1c1c1c',borderColor:'#333',borderWidth:1,titleColor:'#888',bodyColor:'#f0f0f0',titleFont:{family:'Share Tech Mono',size:10},bodyFont:{family:'Share Tech Mono',size:11}}
+      },
+      scales:{
+        x:{grid:{color:'rgba(255,255,255,.04)'},ticks:{color:'#333',font:{family:'Share Tech Mono',size:9}},border:{color:'#2c2c2c'}},
+        y:{grid:{color:'rgba(255,255,255,.04)'},ticks:{color:'#333',font:{family:'Share Tech Mono',size:9}},border:{color:'#2c2c2c'}}
+      }
+    }
+  });
+}
+
+function buildCompare(r){
+  const refs=[
+    {n:'EcoBoost Stock',whp:280,et060:5.1,qm:13.6},
+    {n:'GT 5.0 Stock',whp:415,et060:4.2,qm:12.5},
+    {n:'Mach 1 Stock',whp:408,et060:4.1,qm:12.3},
+    {n:'Dark Horse',whp:425,et060:4.0,qm:12.2},
+    {n:'GT500 Stock',whp:625,et060:3.3,qm:11.4},
+    {n:'Your Build',whp:r.whp,et060:parseFloat(r.et060),qm:parseFloat(r.et14),you:true},
+  ];
+  refs.sort((a,b)=>b.whp-a.whp);
+  g('cRows').innerHTML=refs.map(b=>`
+    <tr class="${b.you?'you':''}">
+      <td>${b.n}</td>
+      <td class="hl">${b.whp}</td>
+      <td class="hl">${b.et060.toFixed(1)}s</td>
+      <td class="hl">${b.qm.toFixed(2)}s</td>
+    </tr>`).join('');
+}
+
+function tab(name,btn){
+  document.querySelectorAll('.rtab').forEach(t=>t.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.rpane').forEach(p=>p.classList.remove('active'));
+  g('pane-'+name).classList.add('active');
+}
+
+window.addEventListener('load',()=>setTimeout(calc,350));
+</script>
+</body>
+</html>
